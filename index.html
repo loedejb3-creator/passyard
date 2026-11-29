@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>passyard — offline password strength</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">passyard</span>
+    <span class="tagline">offline password strength estimation — the password never leaves this tab</span>
+  </header>
+
+  <main class="card">
+    <div class="field">
+      <label for="pw">Password to evaluate</label>
+      <div class="row">
+        <input id="pw" type="password" autocomplete="off" spellcheck="false" placeholder="type or paste…">
+        <button id="toggle" type="button" aria-label="show/hide password">Show</button>
+      </div>
+    </div>
+
+    <div class="meter" aria-hidden="true">
+      <div class="seg" data-i="0"></div><div class="seg" data-i="1"></div>
+      <div class="seg" data-i="2"></div><div class="seg" data-i="3"></div>
+      <div class="seg" data-i="4"></div>
+    </div>
+
+    <div class="verdict">
+      <span id="verdict">Enter a password…</span>
+      <span id="crack"></span>
+    </div>
+    <div class="entropy" id="entropy"></div>
+
+    <ul class="feedback" id="feedback"></ul>
+
+    <div class="tips">
+      <strong>What actually helps:</strong> length first (16+ characters), then character-class
+      variety. Avoid dictionary words, keyboard walks, sequences, repeats and year suffixes —
+      cracking tools try all of those before brute force.
+    </div>
+  </main>
+
+  <footer class="foot">
+    100% offline: estimation is pure local computation. Nothing is typed over the network,
+    logged, or stored. Crack-time assumes a fixed 10<sup>10</sup> guesses/sec offline budget —
+    a documented model, not a promise about any specific attacker.
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
